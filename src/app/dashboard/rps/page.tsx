@@ -53,19 +53,10 @@ const mataKuliahData = [
   },
 ];
 
-type MataKuliah = {
-  kode: string;
-  nama: string;
-  sks: number;
-} | null;
-
 export default function RPSPage() {
-  const [selectedMataKuliah, setSelectedMataKuliah] = useState<MataKuliah>(null);
+  const [selectedMataKuliahCode, setSelectedMataKuliahCode] = useState<string | null>(null);
   
-  const handleMataKuliahChange = (kode: string) => {
-      const mk = mataKuliahData.find(m => m.kode === kode);
-      setSelectedMataKuliah(mk || null);
-  }
+  const selectedMataKuliah = mataKuliahData.find(m => m.kode === selectedMataKuliahCode) || null;
 
   return (
     <div className="p-8">
@@ -82,7 +73,7 @@ export default function RPSPage() {
             <label htmlFor="mata-kuliah-select" className="text-sm font-medium">
               Pilih Mata Kuliah:
             </label>
-            <Select onValueChange={handleMataKuliahChange}>
+            <Select onValueChange={setSelectedMataKuliahCode}>
               <SelectTrigger id="mata-kuliah-select" className="w-[400px]">
                 <SelectValue placeholder="-- pilih --" />
               </SelectTrigger>
