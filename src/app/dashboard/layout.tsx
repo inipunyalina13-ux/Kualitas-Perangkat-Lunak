@@ -62,9 +62,11 @@ export default function DashboardLayout({
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton href="#">
-                <Book />
-                Mata Kuliah
+              <SidebarMenuButton href="/dashboard/matakuliah" asChild isActive={pathname.startsWith('/dashboard/matakuliah')}>
+                <Link href="/dashboard/matakuliah">
+                  <Book />
+                  Mata Kuliah
+                </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
