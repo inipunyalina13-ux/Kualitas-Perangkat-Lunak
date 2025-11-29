@@ -70,9 +70,11 @@ export default function DashboardLayout({
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton href="#">
-                <Users />
-                Pemetaan
+              <SidebarMenuButton href="/dashboard/pemetaan" asChild isActive={pathname.startsWith('/dashboard/pemetaan')}>
+                <Link href="/dashboard/pemetaan">
+                  <Users />
+                  Pemetaan
+                </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
@@ -133,9 +135,9 @@ export default function DashboardLayout({
             </SidebarMenu>
         </SidebarFooter>
       </Sidebar>
-      <SidebarInset>
+      <main className="flex-1">
         {children}
-      </SidebarInset>
+      </main>
     </div>
   );
 }
