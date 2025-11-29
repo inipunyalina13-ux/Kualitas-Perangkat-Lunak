@@ -103,7 +103,6 @@ export default function PemetaanPage() {
                 <SelectValue placeholder="-- pilih --" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">-- pilih --</SelectItem>
                 {mataKuliahData.map((mk) => (
                   <SelectItem key={mk.kode} value={mk.kode}>
                     {mk.kode} - {mk.nama}
@@ -115,7 +114,7 @@ export default function PemetaanPage() {
         </CardContent>
       </Card>
       
-      {selectedMataKuliah && selectedMataKuliah !== "-- pilih --" && (
+      {selectedMataKuliah && (
         <Card className="shadow-sm">
             <CardHeader className="font-bold border-b">
                 Daftar CPL
