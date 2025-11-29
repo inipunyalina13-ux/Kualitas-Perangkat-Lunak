@@ -49,7 +49,7 @@ export default function DashboardLayout({
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton href="/dashboard/cpl" isActive={pathname === '/dashboard/cpl'}>
+              <SidebarMenuButton href="/dashboard/cpl" isActive={pathname.startsWith('/dashboard/cpl')}>
                 <Target />
                 CPL
               </SidebarMenuButton>
