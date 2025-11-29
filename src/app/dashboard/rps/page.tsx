@@ -9,12 +9,21 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { FileText, Book } from "lucide-react";
+import { FileText, Book, PlusCircle } from "lucide-react";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+
 
 const mataKuliahData = [
   {
@@ -60,10 +69,20 @@ type RpsInputData = {
     cpmk: string;
 }
 
+type RpsDetailPertemuan = {
+  id: string;
+  pertemuanKe: string;
+  bahanKajian: string;
+  metode: string;
+  waktu: string;
+  cpmk: string;
+}
+
 type GeneratedRpsData = RpsInputData & {
     courseName: string;
     courseCode: string;
     sks: number;
+    detailPertemuan: RpsDetailPertemuan[];
 }
 
 export default function RPSPage() {
@@ -75,6 +94,16 @@ export default function RPSPage() {
   });
   const [generatedRps, setGeneratedRps] = useState<GeneratedRpsData | null>(null);
 
+  // State for meeting details
+  const [detailPertemuan, setDetailPertemuan] = useState<RpsDetailPertemuan[]>([]);
+  const [newPertemuan, setNewPertemuan] = useState({
+      pertemuanKe: "",
+      bahanKajian: "",
+      metode: "",
+      waktu: "",
+      cpmk: "",
+  });
+
   const selectedCourseDetails = useMemo(() => {
     return mataKuliahData.find((mk) => mk.kode === selectedMataKuliah);
   }, [selectedMataKuliah]);
@@ -82,6 +111,29 @@ export default function RPSPage() {
   const handleInputChange = (field: keyof RpsInputData, value: string) => {
     setRpsInput(prev => ({ ...prev, [field]: value }));
   };
+  
+  const handleDetailPertemuanChange = (field: keyof typeof newPertemuan, value: string) => {
+    setNewPertemuan(prev => ({ ...prev, [field]: value }));
+  };
+
+  const handleAddDetailPertemuan = () => {
+    if(!newPertemuan.pertemuanKe || !newPertemuan.bahanKajian || !newPertemuan.metode || !newPertemuan.waktu || !newPertemuan.cpmk) return;
+
+    const newItem: RpsDetailPertemuan = {
+      id: `pertemuan-${Date.now()}`,
+      ...newPertemuan
+    };
+    setDetailPertemuan(prev => [...prev, newItem]);
+
+    // Reset form
+    setNewPertemuan({
+      pertemuanKe: "",
+      bahanKajian: "",
+      metode: "",
+      waktu: "",
+      cpmk: "",
+    });
+  }
 
   const handleGenerateRps = () => {
     if (selectedCourseDetails) {
@@ -89,7 +141,8 @@ export default function RPSPage() {
             courseName: selectedCourseDetails.nama,
             courseCode: selectedCourseDetails.kode,
             sks: selectedCourseDetails.sks,
-            ...rpsInput
+            ...rpsInput,
+            detailPertemuan: detailPertemuan
         })
     }
   }
@@ -98,6 +151,7 @@ export default function RPSPage() {
   React.useEffect(() => {
     setRpsInput({dosen: "", cpl: "", cpmk: ""});
     setGeneratedRps(null);
+    setDetailPertemuan([]);
   }, [selectedMataKuliah]);
 
 
@@ -117,7 +171,7 @@ export default function RPSPage() {
               Pilih Mata Kuliah:
             </label>
             <Select onValueChange={setSelectedMataKuliah} value={selectedMataKuliah}>
-              <SelectTrigger id="mata-kuliah-select" className="w-[400px]">
+              <SelectTrigger id="mata-kuliah-select" className="w-full md:w-[400px]">
                 <SelectValue placeholder="-- pilih mata kuliah --" />
               </SelectTrigger>
               <SelectContent>
@@ -133,47 +187,103 @@ export default function RPSPage() {
       </Card>
 
       {selectedCourseDetails && (
-        <Card className="mt-8 shadow-lg">
-            <CardHeader>
-                <div className="flex items-center gap-2">
-                    <div className="p-2 rounded-md bg-primary/10 text-primary">
-                        <Book className="w-6 h-6" />
+        <div className="space-y-8">
+            <Card className="shadow-lg">
+                <CardHeader>
+                    <div className="flex items-center gap-2">
+                        <div className="p-2 rounded-md bg-primary/10 text-primary">
+                            <Book className="w-6 h-6" />
+                        </div>
+                        <CardTitle>Detail Umum RPS</CardTitle>
                     </div>
-                    <CardTitle>Detail RPS</CardTitle>
-                </div>
-            </CardHeader>
-            <CardContent>
-                <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-                    <div className="p-4 border rounded-md bg-gray-50">
-                        <Label>Nama Mata Kuliah</Label>
-                        <p className="font-semibold">{selectedCourseDetails.nama}</p>
+                </CardHeader>
+                <CardContent>
+                    <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                        <div className="p-4 border rounded-md bg-gray-50">
+                            <Label>Nama Mata Kuliah</Label>
+                            <p className="font-semibold">{selectedCourseDetails.nama}</p>
+                        </div>
+                        <div className="p-4 border rounded-md bg-gray-50">
+                            <Label>Kode Mata Kuliah</Label>
+                            <p className="font-semibold">{selectedCourseDetails.kode}</p>
+                        </div>
+                        <div className="p-4 border rounded-md bg-gray-50">
+                            <Label>SKS</Label>
+                            <p className="font-semibold">{selectedCourseDetails.sks}</p>
+                        </div>
+                         <div className="space-y-2">
+                            <Label htmlFor="dosen">Dosen Pengampu</Label>
+                            <Input id="dosen" placeholder="Masukkan nama dosen" value={rpsInput.dosen} onChange={e => handleInputChange('dosen', e.target.value)} />
+                        </div>
+                         <div className="space-y-2 md:col-span-2">
+                            <Label htmlFor="cpl">CPL Prodi</Label>
+                            <Textarea id="cpl" placeholder="Masukkan CPL Prodi yang dibebankan pada mata kuliah" value={rpsInput.cpl} onChange={e => handleInputChange('cpl', e.target.value)} />
+                        </div>
+                         <div className="space-y-2 md:col-span-2">
+                            <Label htmlFor="cpmk">CPMK</Label>
+                            <Textarea id="cpmk" placeholder="Masukkan CPMK" value={rpsInput.cpmk} onChange={e => handleInputChange('cpmk', e.target.value)} />
+                        </div>
                     </div>
-                    <div className="p-4 border rounded-md bg-gray-50">
-                        <Label>Kode Mata Kuliah</Label>
-                        <p className="font-semibold">{selectedCourseDetails.kode}</p>
+                </CardContent>
+            </Card>
+
+            <Card className="shadow-lg">
+                <CardHeader>
+                    <CardTitle>Detail Rencana Pembelajaran per Pertemuan</CardTitle>
+                    <CardDescription>Tambahkan detail untuk setiap pertemuan.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <div className="mb-6 space-y-4 border p-4 rounded-lg">
+                        <h4 className="font-semibold">Tambah Pertemuan Baru</h4>
+                        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4 items-end">
+                            <Input placeholder="Pertemuan Ke-" value={newPertemuan.pertemuanKe} onChange={e => handleDetailPertemuanChange('pertemuanKe', e.target.value)} />
+                            <Input placeholder="Bahan Kajian" value={newPertemuan.bahanKajian} onChange={e => handleDetailPertemuanChange('bahanKajian', e.target.value)} />
+                            <Input placeholder="Metode Pembelajaran" value={newPertemuan.metode} onChange={e => handleDetailPertemuanChange('metode', e.target.value)} />
+                            <Input placeholder="Alokasi Waktu" value={newPertemuan.waktu} onChange={e => handleDetailPertemuanChange('waktu', e.target.value)} />
+                            <Input placeholder="CPMK yang Dicapai" value={newPertemuan.cpmk} onChange={e => handleDetailPertemuanChange('cpmk', e.target.value)} />
+                        </div>
+                        <Button onClick={handleAddDetailPertemuan} size="sm">
+                            <PlusCircle className="mr-2 h-4 w-4" /> Tambah Pertemuan
+                        </Button>
                     </div>
-                    <div className="p-4 border rounded-md bg-gray-50">
-                        <Label>SKS</Label>
-                        <p className="font-semibold">{selectedCourseDetails.sks}</p>
+
+                    <div className="border rounded-lg shadow-sm">
+                        <Table>
+                            <TableHeader className="bg-primary/10">
+                                <TableRow>
+                                    <TableHead className="font-bold text-primary">Pertemuan Ke-</TableHead>
+                                    <TableHead className="font-bold text-primary">Bahan Kajian</TableHead>
+                                    <TableHead className="font-bold text-primary">Metode</TableHead>
+                                    <TableHead className="font-bold text-primary">Waktu</TableHead>
+                                    <TableHead className="font-bold text-primary">CPMK</TableHead>
+                                </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                                {detailPertemuan.length > 0 ? detailPertemuan.map(item => (
+                                    <TableRow key={item.id}>
+                                        <TableCell>{item.pertemuanKe}</TableCell>
+                                        <TableCell>{item.bahanKajian}</TableCell>
+                                        <TableCell>{item.metode}</TableCell>
+                                        <TableCell>{item.waktu}</TableCell>
+                                        <TableCell>{item.cpmk}</TableCell>
+                                    </TableRow>
+                                )) : (
+                                    <TableRow>
+                                        <TableCell colSpan={5} className="text-center text-muted-foreground">Belum ada detail pertemuan yang ditambahkan.</TableCell>
+                                    </TableRow>
+                                )}
+                            </TableBody>
+                        </Table>
                     </div>
-                     <div className="space-y-2">
-                        <Label htmlFor="dosen">Dosen Pengampu</Label>
-                        <Input id="dosen" placeholder="Masukkan nama dosen" value={rpsInput.dosen} onChange={e => handleInputChange('dosen', e.target.value)} />
-                    </div>
-                     <div className="space-y-2 md:col-span-2">
-                        <Label htmlFor="cpl">CPL Prodi</Label>
-                        <Textarea id="cpl" placeholder="Masukkan CPL Prodi yang dibebankan pada mata kuliah" value={rpsInput.cpl} onChange={e => handleInputChange('cpl', e.target.value)} />
-                    </div>
-                     <div className="space-y-2 md:col-span-2">
-                        <Label htmlFor="cpmk">CPMK</Label>
-                        <Textarea id="cpmk" placeholder="Masukkan CPMK" value={rpsInput.cpmk} onChange={e => handleInputChange('cpmk', e.target.value)} />
-                    </div>
-                    <div className="md:col-span-2">
-                        <Button className="w-full" onClick={handleGenerateRps} disabled={!rpsInput.dosen || !rpsInput.cpl || !rpsInput.cpmk}>Generate RPS</Button>
-                    </div>
-                </div>
-            </CardContent>
-        </Card>
+                </CardContent>
+            </Card>
+
+            <div className="md:col-span-2">
+                <Button className="w-full" onClick={handleGenerateRps} disabled={!rpsInput.dosen || !rpsInput.cpl || !rpsInput.cpmk}>
+                    Generate RPS
+                </Button>
+            </div>
+        </div>
       )}
 
       {generatedRps && (
@@ -195,9 +305,38 @@ export default function RPSPage() {
                     <h4 className="font-bold">CPMK</h4>
                     <pre className="mt-2 whitespace-pre-wrap font-body">{generatedRps.cpmk}</pre>
                 </div>
+                <div>
+                    <h4 className="font-bold mb-2">Rencana Pembelajaran Detail</h4>
+                     <div className="border rounded-lg shadow-sm">
+                        <Table>
+                            <TableHeader className="bg-primary/10">
+                                <TableRow>
+                                    <TableHead className="font-bold text-primary">Pertemuan Ke-</TableHead>
+                                    <TableHead className="font-bold text-primary">Bahan Kajian</TableHead>
+                                    <TableHead className="font-bold text-primary">Metode</TableHead>
+                                    <TableHead className="font-bold text-primary">Waktu</TableHead>
+                                    <TableHead className="font-bold text-primary">CPMK</TableHead>
+                                </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                                {generatedRps.detailPertemuan.map(item => (
+                                    <TableRow key={item.id}>
+                                        <TableCell>{item.pertemuanKe}</TableCell>
+                                        <TableCell>{item.bahanKajian}</TableCell>
+                                        <TableCell>{item.metode}</TableCell>
+                                        <TableCell>{item.waktu}</TableCell>
+                                        <TableCell>{item.cpmk}</TableCell>
+                                    </TableRow>
+                                ))}
+                            </TableBody>
+                        </Table>
+                    </div>
+                </div>
             </CardContent>
         </Card>
       )}
     </div>
   );
 }
+
+    
