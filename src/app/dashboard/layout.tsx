@@ -25,6 +25,7 @@ import {
   LogOut
 } from "lucide-react";
 import { usePathname } from "next/navigation";
+import Link from "next/link";
 
 export default function DashboardLayout({
   children,
@@ -37,21 +38,27 @@ export default function DashboardLayout({
     <div className="flex min-h-screen">
       <Sidebar>
         <SidebarHeader>
-          <h2 className="text-xl font-bold text-white">OBE S2</h2>
+          <Link href="/dashboard" className="text-xl font-bold text-white">
+            OBE S2
+          </Link>
         </SidebarHeader>
         <SidebarSeparator />
         <SidebarContent>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton href="/dashboard" isActive={pathname === '/dashboard'}>
-                <Home />
-                Dashboard
+              <SidebarMenuButton href="/dashboard" asChild isActive={pathname === '/dashboard'}>
+                <Link href="/dashboard">
+                    <Home />
+                    Dashboard
+                </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton href="/dashboard/cpl" isActive={pathname.startsWith('/dashboard/cpl')}>
-                <Target />
-                CPL
+              <SidebarMenuButton href="/dashboard/cpl" asChild isActive={pathname.startsWith('/dashboard/cpl')}>
+                <Link href="/dashboard/cpl">
+                    <Target />
+                    CPL
+                </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
@@ -114,9 +121,11 @@ export default function DashboardLayout({
         <SidebarFooter>
             <SidebarMenu>
                 <SidebarMenuItem>
-                    <SidebarMenuButton href="/login">
-                        <LogOut />
-                        Keluar
+                    <SidebarMenuButton href="/login" asChild>
+                        <Link href="/login">
+                            <LogOut />
+                            Keluar
+                        </Link>
                     </SidebarMenuButton>
                 </SidebarMenuItem>
             </SidebarMenu>
