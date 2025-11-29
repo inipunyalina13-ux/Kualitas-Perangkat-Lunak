@@ -67,6 +67,7 @@ interface Pertemuan {
   cpmk: string[];
 }
 
+let pertemuanListState: Pertemuan[] = [];
 
 export default function PemetaanPage() {
   const [selectedMataKuliah, setSelectedMataKuliah] = useState("");
@@ -74,11 +75,16 @@ export default function PemetaanPage() {
   const [topik, setTopik] = useState("");
   const [deskripsi, setDeskripsi] = useState("");
   const [selectedCpmk, setSelectedCpmk] = useState<Record<string, boolean>>({});
-  const [pertemuanList, setPertemuanList] = useState<Pertemuan[]>([]);
+  const [pertemuanList, setPertemuanList] = useState<Pertemuan[]>(pertemuanListState);
 
   const handleCpmkChange = (cpmkId: string) => {
     setSelectedCpmk(prev => ({ ...prev, [cpmkId]: !prev[cpmkId] }));
   };
+
+  const updatePertemuanList = (newList: Pertemuan[]) => {
+    pertemuanListState = newList;
+    setPertemuanList(newList);
+  }
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -91,7 +97,7 @@ export default function PemetaanPage() {
         deskripsi,
         cpmk,
       };
-      setPertemuanList(prev => [...prev, newPertemuan]);
+      updatePertemuanList([...pertemuanList, newPertemuan]);
 
       // Reset form
       setPertemuanKe("");
@@ -99,6 +105,10 @@ export default function PemetaanPage() {
       setDeskripsi("");
       setSelectedCpmk({});
     }
+  };
+
+  const handleDelete = (id: number) => {
+    updatePertemuanList(pertemuanList.filter(p => p.id !== id));
   };
 
 
@@ -196,7 +206,7 @@ export default function PemetaanPage() {
                                 <TableCell>{pertemuan.deskripsi}</TableCell>
                                 <TableCell>{pertemuan.cpmk.join(", ")}</TableCell>
                                 <TableCell>
-                                  <Button variant="link" className="p-0 h-auto text-destructive" onClick={() => setPertemuanList(list => list.filter(p => p.id !== pertemuan.id))}>
+                                  <Button variant="link" className="p-0 h-auto text-destructive" onClick={() => handleDelete(pertemuan.id)}>
                                       Hapus
                                   </Button>
                                 </TableCell>
