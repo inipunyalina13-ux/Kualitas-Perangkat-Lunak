@@ -82,7 +82,7 @@ export default function DashboardLayout({
               <SidebarMenuButton href="/dashboard/pemetaan" asChild isActive={pathname.startsWith('/dashboard/pemetaan')}>
                 <Link href="/dashboard/pemetaan">
                   <Users />
-                  Pemetaan
+                  Pemetaan CPL-PL
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -95,12 +95,12 @@ export default function DashboardLayout({
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton href="/dashboard/rps" asChild isActive={pathname.startsWith('/dashboard/rps')}>
-                <Link href="/dashboard/rps">
-                  <FileText />
-                  RPS
-                </Link>
-              </SidebarMenuButton>
+                <SidebarMenuButton href="/dashboard/rps" asChild isActive={pathname.startsWith('/dashboard/rps')}>
+                    <Link href="/dashboard/rps">
+                        <FileText />
+                        RPS
+                    </Link>
+                </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
                 <SidebarMenuButton href="/dashboard/tesis" asChild isActive={pathname.startsWith('/dashboard/tesis')}>
@@ -126,14 +126,6 @@ export default function DashboardLayout({
                     </Link>
                 </SidebarMenuButton>
             </SidebarMenuItem>
-             <SidebarMenuItem>
-                <SidebarMenuButton href="/dashboard/kurikulum" asChild isActive={pathname.startsWith('/dashboard/kurikulum')}>
-                    <Link href="/dashboard/kurikulum">
-                        <BookOpen />
-                        Kurikulum
-                    </Link>
-                </SidebarMenuButton>
-            </SidebarMenuItem>
           </SidebarMenu>
         </SidebarContent>
         <SidebarSeparator />
@@ -143,16 +135,14 @@ export default function DashboardLayout({
                     <SidebarMenuButton href="/login" asChild>
                         <Link href="/login">
                             <LogOut />
-                            Keluar
+                            Logout
                         </Link>
                     </SidebarMenuButton>
                 </SidebarMenuItem>
             </SidebarMenu>
         </SidebarFooter>
       </Sidebar>
-      <main className="flex-1">
-        {children}
-      </main>
+      <SidebarInset>{children}</SidebarInset>
     </div>
   );
 }
