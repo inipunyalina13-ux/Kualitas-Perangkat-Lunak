@@ -78,9 +78,11 @@ export default function DashboardLayout({
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton href="#">
-                <ClipboardList />
-                Nilai CPMK
+              <SidebarMenuButton href="/dashboard/nilaicpmk" asChild isActive={pathname.startsWith('/dashboard/nilaicpmk')}>
+                <Link href="/dashboard/nilaicpmk">
+                  <ClipboardList />
+                  Nilai CPMK
+                </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>

@@ -1,0 +1,80 @@
+"use client";
+
+import { useState } from "react";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ClipboardList } from "lucide-react";
+
+const mataKuliahData = [
+  {
+    kode: "INF601",
+    nama: "Filsafat Ilmu dan Etika TI",
+  },
+  {
+    kode: "INF602",
+    nama: "Metodologi Penelitian Informatika",
+  },
+  {
+    kode: "INF603",
+    nama: "Pembelajaran Mesin (Machine Learning)",
+  },
+  {
+    kode: "INF604",
+    nama: "Pengolahan Data Besar (Big Data Analytics)",
+  },
+  {
+    kode: "INF605",
+    nama: "Keamanan Siber (Cyber Security)",
+  },
+  {
+    kode: "INF606",
+    nama: "Analisis dan Desain Sistem Informasi",
+  },
+  {
+    kode: "INF607",
+    nama: "Tesis",
+  },
+];
+
+export default function NilaiCpmkPage() {
+  const [selectedMataKuliah, setSelectedMataKuliah] = useState("");
+
+  return (
+    <div className="p-8">
+      <div className="flex items-center gap-2 mb-6">
+        <div className="p-2 rounded-md bg-primary/10 text-primary">
+          <ClipboardList className="w-6 h-6" />
+        </div>
+        <h1 className="text-2xl font-bold">Input Nilai CPMK</h1>
+      </div>
+
+      <Card className="shadow-sm">
+        <CardContent className="p-6">
+          <div className="flex items-center gap-4">
+            <label htmlFor="mata-kuliah-select" className="text-sm font-medium">
+              Pilih Mata Kuliah:
+            </label>
+            <Select onValueChange={setSelectedMataKuliah} value={selectedMataKuliah}>
+              <SelectTrigger id="mata-kuliah-select" className="w-[400px]">
+                <SelectValue placeholder="-- pilih mata kuliah --" />
+              </SelectTrigger>
+              <SelectContent>
+                {mataKuliahData.map((mk) => (
+                  <SelectItem key={mk.kode} value={mk.kode}>
+                    {mk.nama}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
