@@ -1,9 +1,11 @@
 import type {Metadata} from 'next';
+import { Toaster } from "@/components/ui/toaster";
+import { SidebarProvider } from "@/components/ui/sidebar";
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'SecureLogin',
-  description: 'A secure login page.',
+  title: 'OBE S2',
+  description: 'Dashboard OBE S2 Informatika.',
 };
 
 export default function RootLayout({
@@ -16,9 +18,14 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
       </head>
-      <body className="font-body antialiased">{children}</body>
+      <body className="font-body antialiased">
+        <SidebarProvider>
+          {children}
+          <Toaster />
+        </SidebarProvider>
+      </body>
     </html>
   );
 }

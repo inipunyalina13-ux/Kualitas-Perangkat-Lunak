@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { AlertTriangle, Lock } from "lucide-react";
+import { AlertTriangle, BookOpenCheck } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -27,7 +27,7 @@ export default function LoginPage() {
     e.preventDefault();
     if (username === "admin" && password === "admin123") {
       setError("");
-      router.push("/welcome");
+      router.push("/dashboard");
     } else {
       setError("Invalid username or password. Please try again.");
       setPassword("");
@@ -40,10 +40,10 @@ export default function LoginPage() {
         <CardHeader className="text-center">
           <div className="flex justify-center mb-4">
             <div className="p-4 rounded-full bg-primary/10">
-              <Lock className="w-8 h-8 text-primary" />
+              <BookOpenCheck className="w-8 h-8 text-primary" />
             </div>
           </div>
-          <CardTitle className="text-3xl font-headline">Secure Login</CardTitle>
+          <CardTitle className="text-3xl font-headline">OBE S2</CardTitle>
           <CardDescription>
             Enter your credentials to access your account.
           </CardDescription>
