@@ -8,11 +8,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { ClipboardList, PlusCircle, Trash2 } from "lucide-react";
+import { ClipboardList, PlusCircle } from "lucide-react";
 
 const mataKuliahData = [
   {
@@ -57,6 +57,8 @@ type Nilai = {
   cpmk7: string;
 };
 
+// This variable will hold the state outside of the component's lifecycle
+// to ensure data persists across navigations.
 let savedNilaiState: Nilai[] = [
     { id: 1, namaMahasiswa: "Adi Putra", cpmk1: "88", cpmk2: "82", cpmk3: "80", cpmk4: "75", cpmk5: "78", cpmk6: "77", cpmk7: "83" },
     { id: 2, namaMahasiswa: "Lina", cpmk1: "88", cpmk2: "82", cpmk3: "75", cpmk4: "78", cpmk5: "80", cpmk6: "90", cpmk7: "88" },
@@ -92,8 +94,10 @@ export default function NilaiCpmkPage() {
             .filter(row => row.namaMahasiswa.trim() !== "")
             .map(row => ({...row, id: Date.now() + Math.random()}))
       ];
+      // Update the persistent state
       savedNilaiState = newSavedNilai;
       setSavedNilai(newSavedNilai);
+      // Reset the input form
       setInputRows([{ namaMahasiswa: "", cpmk1: "", cpmk2: "", cpmk3: "", cpmk4: "", cpmk5: "", cpmk6: "", cpmk7: "" }]);
   }
 
@@ -151,11 +155,11 @@ export default function NilaiCpmkPage() {
                         {inputRows.map((row, index) => (
                             <TableRow key={index}>
                                 <TableCell>
-                                    <Input value={row.namaMahasiswa} onChange={e => handleInputChange(index, 'namaMahasiswa', e.target.value)} />
+                                    <Input placeholder="Nama Mahasiswa" value={row.namaMahasiswa} onChange={e => handleInputChange(index, 'namaMahasiswa', e.target.value)} />
                                 </TableCell>
                                 {[...Array(7)].map((_, i) => (
                                     <TableCell key={i}>
-                                        <Input className="w-20" value={row[`cpmk${i+1}` as keyof typeof row]} onChange={e => handleInputChange(index, `cpmk${i+1}` as keyof typeof row, e.target.value)} />
+                                        <Input className="w-20" placeholder="Nilai" value={row[`cpmk${i+1}` as keyof typeof row]} onChange={e => handleInputChange(index, `cpmk${i+1}` as keyof typeof row, e.target.value)} />
                                     </TableCell>
                                 ))}
                                 <TableCell>
@@ -176,16 +180,16 @@ export default function NilaiCpmkPage() {
                 <h2 className="text-xl font-bold mb-4">Nilai CPMK Yang Sudah Tersimpan</h2>
                 <div className="border rounded-lg shadow-sm">
                     <Table>
-                        <TableHeader>
+                        <TableHeader className="bg-primary/10">
                             <TableRow>
-                                <TableHead className="w-[200px]">Nama Mahasiswa</TableHead>
-                                <TableHead>CPMK1</TableHead>
-                                <TableHead>CPMK2</TableHead>
-                                <TableHead>CPMK3</TableHead>
-                                <TableHead>CPMK4</TableHead>
-                                <TableHead>CPMK5</TableHead>
-                                <TableHead>CPMK6</TableHead>
-                                <TableHead>CPMK7</TableHead>
+                                <TableHead className="w-[200px] font-bold text-primary">Nama Mahasiswa</TableHead>
+                                <TableHead className="font-bold text-primary">CPMK1</TableHead>
+                                <TableHead className="font-bold text-primary">CPMK2</TableHead>
+                                <TableHead className="font-bold text-primary">CPMK3</TableHead>
+                                <TableHead className="font-bold text-primary">CPMK4</TableHead>
+                                <TableHead className="font-bold text-primary">CPMK5</TableHead>
+                                <TableHead className="font-bold text-primary">CPMK6</TableHead>
+                                <TableHead className="font-bold text-primary">CPMK7</TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
