@@ -78,14 +78,6 @@ export default function DashboardLayout({
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton href="/dashboard/pertemuan" asChild isActive={pathname.startsWith('/dashboard/pertemuan')}>
-                <Link href="/dashboard/pertemuan">
-                  <Briefcase />
-                  Pertemuan
-                </Link>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
               <SidebarMenuButton href="#">
                 <ClipboardList />
                 Nilai CPMK
