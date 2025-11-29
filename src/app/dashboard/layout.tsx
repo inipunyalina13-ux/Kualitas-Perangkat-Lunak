@@ -110,9 +110,11 @@ export default function DashboardLayout({
                 </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-                <SidebarMenuButton href="#">
-                    <Settings />
-                    Pengaturan
+                <SidebarMenuButton href="/dashboard/pengaturan" asChild isActive={pathname.startsWith('/dashboard/pengaturan')}>
+                    <Link href="/dashboard/pengaturan">
+                        <Settings />
+                        Pengaturan
+                    </Link>
                 </SidebarMenuButton>
             </SidebarMenuItem>
              <SidebarMenuItem>
