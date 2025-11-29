@@ -6,18 +6,25 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Settings } from "lucide-react";
+import { Settings, CheckCircle } from "lucide-react";
 import { useToast } from '@/hooks/use-toast';
+
+type SavedSettings = {
+  prodi: string;
+  semester: string;
+  tahunAkademik: string;
+};
 
 export default function PengaturanPage() {
   const { toast } = useToast();
   const [prodi, setProdi] = useState("S2 Informatika");
   const [semester, setSemester] = useState("ganjil");
   const [tahunAkademik, setTahunAkademik] = useState("2023/2024");
+  const [savedSettings, setSavedSettings] = useState<SavedSettings | null>(null);
 
   const handleSave = () => {
-    // Here you would typically save the settings to a backend or state management
-    console.log({ prodi, semester, tahunAkademik });
+    const newSettings = { prodi, semester, tahunAkademik };
+    setSavedSettings(newSettings);
     toast({
       title: "Pengaturan Disimpan",
       description: "Parameter sistem telah berhasil diperbarui.",
@@ -69,6 +76,34 @@ export default function PengaturanPage() {
           <Button onClick={handleSave}>Simpan Pengaturan</Button>
         </CardContent>
       </Card>
+
+      {savedSettings && (
+        <Card className="max-w-2xl mt-8 shadow-sm">
+          <CardHeader>
+            <div className="flex items-center gap-2">
+              <CheckCircle className="w-6 h-6 text-green-600" />
+              <CardTitle>Pengaturan Tersimpan</CardTitle>
+            </div>
+            <CardDescription>
+              Parameter berikut telah berhasil disimpan dan aktif di sistem.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="p-3 border rounded-md bg-muted/50">
+                <p className="text-sm text-muted-foreground">Nama Program Studi</p>
+                <p className="font-semibold">{savedSettings.prodi}</p>
+            </div>
+             <div className="p-3 border rounded-md bg-muted/50">
+                <p className="text-sm text-muted-foreground">Semester Aktif</p>
+                <p className="font-semibold capitalize">{savedSettings.semester}</p>
+            </div>
+             <div className="p-3 border rounded-md bg-muted/50">
+                <p className="text-sm text-muted-foreground">Tahun Akademik</p>
+                <p className="font-semibold">{savedSettings.tahunAkademik}</p>
+            </div>
+          </CardContent>
+        </Card>
+      )}
     </div>
   );
 }
