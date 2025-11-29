@@ -9,7 +9,8 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarSeparator,
-  SidebarFooter
+  SidebarFooter,
+  useSidebar
 } from "@/components/ui/sidebar";
 import {
   Home,
@@ -36,12 +37,17 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+  const { setOpenMobile } = useSidebar();
+
+  const handleLinkClick = () => {
+    setOpenMobile(false);
+  }
 
   return (
     <div className="flex min-h-screen">
       <Sidebar>
         <SidebarHeader>
-          <Link href="/dashboard" className="text-xl font-bold text-white">
+          <Link href="/dashboard" className="text-xl font-bold text-white" onClick={handleLinkClick}>
             OBE S2
           </Link>
         </SidebarHeader>
@@ -50,7 +56,7 @@ export default function DashboardLayout({
           <SidebarMenu>
             <SidebarMenuItem>
               <SidebarMenuButton href="/dashboard" asChild isActive={pathname === '/dashboard'}>
-                <Link href="/dashboard">
+                <Link href="/dashboard" onClick={handleLinkClick}>
                     <Home />
                     Dashboard
                 </Link>
@@ -58,7 +64,7 @@ export default function DashboardLayout({
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton href="/dashboard/cpl" asChild isActive={pathname.startsWith('/dashboard/cpl')}>
-                <Link href="/dashboard/cpl">
+                <Link href="/dashboard/cpl" onClick={handleLinkClick}>
                     <Target />
                     CPL
                 </Link>
@@ -66,7 +72,7 @@ export default function DashboardLayout({
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton href="/dashboard/pl" asChild isActive={pathname.startsWith('/dashboard/pl')}>
-                <Link href="/dashboard/pl">
+                <Link href="/dashboard/pl" onClick={handleLinkClick}>
                   <UserCheck />
                   PL
                 </Link>
@@ -74,7 +80,7 @@ export default function DashboardLayout({
             </SidebarMenuItem>
              <SidebarMenuItem>
               <SidebarMenuButton href="/dashboard/kurikulum" asChild isActive={pathname.startsWith('/dashboard/kurikulum')}>
-                <Link href="/dashboard/kurikulum">
+                <Link href="/dashboard/kurikulum" onClick={handleLinkClick}>
                   <BookOpen />
                   Kurikulum
                 </Link>
@@ -82,7 +88,7 @@ export default function DashboardLayout({
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton href="/dashboard/matakuliah" asChild isActive={pathname.startsWith('/dashboard/matakuliah')}>
-                <Link href="/dashboard/matakuliah">
+                <Link href="/dashboard/matakuliah" onClick={handleLinkClick}>
                   <Book />
                   Mata Kuliah
                 </Link>
@@ -90,7 +96,7 @@ export default function DashboardLayout({
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton href="/dashboard/cpmk" asChild isActive={pathname.startsWith('/dashboard/cpmk')}>
-                <Link href="/dashboard/cpmk">
+                <Link href="/dashboard/cpmk" onClick={handleLinkClick}>
                   <GraduationCap />
                   CPMK
                 </Link>
@@ -98,7 +104,7 @@ export default function DashboardLayout({
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton href="/dashboard/pemetaan-cpl-pl" asChild isActive={pathname.startsWith('/dashboard/pemetaan-cpl-pl')}>
-                <Link href="/dashboard/pemetaan-cpl-pl">
+                <Link href="/dashboard/pemetaan-cpl-pl" onClick={handleLinkClick}>
                   <ArrowRightLeft />
                   Pemetaan CPL-PL
                 </Link>
@@ -106,7 +112,7 @@ export default function DashboardLayout({
             </SidebarMenuItem>
              <SidebarMenuItem>
               <SidebarMenuButton href="/dashboard/pemetaan-cpl-mk" asChild isActive={pathname.startsWith('/dashboard/pemetaan-cpl-mk')}>
-                <Link href="/dashboard/pemetaan-cpl-mk">
+                <Link href="/dashboard/pemetaan-cpl-mk" onClick={handleLinkClick}>
                   <ArrowRightLeft />
                   Pemetaan CPL-MK
                 </Link>
@@ -114,7 +120,7 @@ export default function DashboardLayout({
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton href="/dashboard/nilaicpmk" asChild isActive={pathname.startsWith('/dashboard/nilaicpmk')}>
-                <Link href="/dashboard/nilaicpmk">
+                <Link href="/dashboard/nilaicpmk" onClick={handleLinkClick}>
                   <ClipboardList />
                   Nilai CPMK
                 </Link>
@@ -122,7 +128,7 @@ export default function DashboardLayout({
             </SidebarMenuItem>
             <SidebarMenuItem>
                 <SidebarMenuButton href="/dashboard/rps" asChild isActive={pathname.startsWith('/dashboard/rps')}>
-                    <Link href="/dashboard/rps">
+                    <Link href="/dashboard/rps" onClick={handleLinkClick}>
                         <FileText />
                         RPS
                     </Link>
@@ -130,7 +136,7 @@ export default function DashboardLayout({
             </SidebarMenuItem>
             <SidebarMenuItem>
                 <SidebarMenuButton href="/dashboard/tesis" asChild isActive={pathname.startsWith('/dashboard/tesis')}>
-                    <Link href="/dashboard/tesis">
+                    <Link href="/dashboard/tesis" onClick={handleLinkClick}>
                         <FileText />
                         Tesis
                     </Link>
@@ -138,7 +144,7 @@ export default function DashboardLayout({
             </SidebarMenuItem>
             <SidebarMenuItem>
                 <SidebarMenuButton href="/dashboard/laporan" asChild isActive={pathname.startsWith('/dashboard/laporan')}>
-                    <Link href="/dashboard/laporan">
+                    <Link href="/dashboard/laporan" onClick={handleLinkClick}>
                         <File />
                         Laporan
                     </Link>
@@ -146,7 +152,7 @@ export default function DashboardLayout({
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton href="/dashboard/pengaturan" asChild isActive={pathname.startsWith('/dashboard/pengaturan')}>
-                <Link href="/dashboard/pengaturan">
+                <Link href="/dashboard/pengaturan" onClick={handleLinkClick}>
                   <Settings />
                   Pengaturan
                 </Link>
@@ -159,7 +165,7 @@ export default function DashboardLayout({
             <SidebarMenu>
                 <SidebarMenuItem>
                     <SidebarMenuButton href="/login" asChild>
-                        <Link href="/login">
+                        <Link href="/login" onClick={handleLinkClick}>
                             <LogOut />
                             Logout
                         </Link>
