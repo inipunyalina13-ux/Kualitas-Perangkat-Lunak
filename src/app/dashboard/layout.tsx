@@ -122,7 +122,7 @@ export default function DashboardLayout({
             </SidebarMenu>
         </SidebarFooter>
       </Sidebar>
-      <SidebarInset className="p-8">
+      <SidebarInset>
         {children}
       </SidebarInset>
     </div>

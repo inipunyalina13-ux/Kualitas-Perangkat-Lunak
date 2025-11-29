@@ -54,7 +54,7 @@ const cplData = [
 
 export default function CPLPage() {
   return (
-    <div>
+    <div className="p-8">
       <div className="flex items-center gap-2 mb-6">
         <div className="p-2 rounded-md bg-primary/10 text-primary">
             <Target className="w-6 h-6" />

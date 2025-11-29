@@ -5,7 +5,7 @@ import { Home } from "lucide-react";
 
 export default function DashboardPage() {
   return (
-    <>
+    <div className="p-8">
       <div className="flex items-center gap-2 mb-4">
           <Home className="text-gray-600" />
           <h1 className="text-2xl font-bold">Dashboard OBE S2 Informatika</h1>
@@ -41,6 +41,6 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
       </div>
-    </>
+    </div>
   );
 }
