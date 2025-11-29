@@ -16,6 +16,7 @@ import {
   Book,
   FileText,
   Users,
+  UserCheck,
   Briefcase,
   BookOpen,
   ClipboardList,
@@ -62,6 +63,14 @@ export default function DashboardLayout({
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
+              <SidebarMenuButton href="/dashboard/pl" asChild isActive={pathname.startsWith('/dashboard/pl')}>
+                <Link href="/dashboard/pl">
+                  <UserCheck />
+                  PL
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
               <SidebarMenuButton href="/dashboard/matakuliah" asChild isActive={pathname.startsWith('/dashboard/matakuliah')}>
                 <Link href="/dashboard/matakuliah">
                   <Book />
@@ -85,7 +94,7 @@ export default function DashboardLayout({
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
-             <SidebarMenuItem>
+            <SidebarMenuItem>
               <SidebarMenuButton href="/dashboard/rps" asChild isActive={pathname.startsWith('/dashboard/rps')}>
                 <Link href="/dashboard/rps">
                   <FileText />
