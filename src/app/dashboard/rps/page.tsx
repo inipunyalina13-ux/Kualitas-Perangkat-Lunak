@@ -53,12 +53,38 @@ const mataKuliahData = [
   },
 ];
 
+type GeneratedRpsData = {
+    courseName: string;
+    courseCode: string;
+    sks: number;
+    dosen: string;
+    cpl: string;
+    cpmk: string;
+}
+
 export default function RPSPage() {
   const [selectedMataKuliah, setSelectedMataKuliah] = useState("");
+  const [dosen, setDosen] = useState("");
+  const [cpl, setCpl] = useState("");
+  const [cpmk, setCpmk] = useState("");
+  const [generatedRps, setGeneratedRps] = useState<GeneratedRpsData | null>(null);
 
   const selectedCourseDetails = useMemo(() => {
     return mataKuliahData.find((mk) => mk.kode === selectedMataKuliah);
   }, [selectedMataKuliah]);
+
+  const handleGenerateRps = () => {
+    if (selectedCourseDetails) {
+        setGeneratedRps({
+            courseName: selectedCourseDetails.nama,
+            courseCode: selectedCourseDetails.kode,
+            sks: selectedCourseDetails.sks,
+            dosen: dosen,
+            cpl: cpl,
+            cpmk: cpmk,
+        })
+    }
+  }
 
   return (
     <div className="p-8">
@@ -102,7 +128,7 @@ export default function RPSPage() {
                 </div>
             </CardHeader>
             <CardContent>
-                <form className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                     <div className="p-4 border rounded-md bg-gray-50">
                         <Label>Nama Mata Kuliah</Label>
                         <p className="font-semibold">{selectedCourseDetails.nama}</p>
@@ -117,20 +143,43 @@ export default function RPSPage() {
                     </div>
                      <div className="space-y-2">
                         <Label htmlFor="dosen">Dosen Pengampu</Label>
-                        <Input id="dosen" placeholder="Masukkan nama dosen" />
+                        <Input id="dosen" placeholder="Masukkan nama dosen" value={dosen} onChange={e => setDosen(e.target.value)} />
                     </div>
                      <div className="space-y-2 md:col-span-2">
                         <Label htmlFor="cpl">CPL Prodi</Label>
-                        <Textarea id="cpl" placeholder="Masukkan CPL Prodi yang dibebankan pada mata kuliah" />
+                        <Textarea id="cpl" placeholder="Masukkan CPL Prodi yang dibebankan pada mata kuliah" value={cpl} onChange={e => setCpl(e.target.value)} />
                     </div>
                      <div className="space-y-2 md:col-span-2">
                         <Label htmlFor="cpmk">CPMK</Label>
-                        <Textarea id="cpmk" placeholder="Masukkan CPMK" />
+                        <Textarea id="cpmk" placeholder="Masukkan CPMK" value={cpmk} onChange={e => setCpmk(e.target.value)} />
                     </div>
                     <div className="md:col-span-2">
-                        <Button className="w-full">Generate RPS</Button>
+                        <Button className="w-full" onClick={handleGenerateRps}>Generate RPS</Button>
                     </div>
-                </form>
+                </div>
+            </CardContent>
+        </Card>
+      )}
+
+      {generatedRps && (
+        <Card className="mt-8 shadow-lg">
+            <CardHeader>
+                <CardTitle>Hasil Generate RPS</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+                <div className="p-4 border rounded-md">
+                    <p><strong>Mata Kuliah:</strong> {generatedRps.courseName} ({generatedRps.courseCode})</p>
+                    <p><strong>SKS:</strong> {generatedRps.sks}</p>
+                    <p><strong>Dosen Pengampu:</strong> {generatedRps.dosen}</p>
+                </div>
+                <div className="p-4 border rounded-md">
+                    <h4 className="font-bold">CPL Prodi</h4>
+                    <pre className="mt-2 whitespace-pre-wrap font-body">{generatedRps.cpl}</pre>
+                </div>
+                 <div className="p-4 border rounded-md">
+                    <h4 className="font-bold">CPMK</h4>
+                    <pre className="mt-2 whitespace-pre-wrap font-body">{generatedRps.cpmk}</pre>
+                </div>
             </CardContent>
         </Card>
       )}
