@@ -24,7 +24,8 @@ import {
   File,
   Settings,
   LogOut,
-  ArrowRightLeft
+  ArrowRightLeft,
+  GraduationCap
 } from "lucide-react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
@@ -84,6 +85,14 @@ export default function DashboardLayout({
                 <Link href="/dashboard/matakuliah">
                   <Book />
                   Mata Kuliah
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton href="/dashboard/cpmk" asChild isActive={pathname.startsWith('/dashboard/cpmk')}>
+                <Link href="/dashboard/cpmk">
+                  <GraduationCap />
+                  CPMK
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
