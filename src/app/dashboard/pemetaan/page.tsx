@@ -50,13 +50,13 @@ const mataKuliahData = [
 ];
 
 const cpmkData = [
-    { id: "cpmk1", label: "CPMK1" },
-    { id: "cpmk2", label: "CPMK2" },
-    { id: "cpmk3", label: "CPMK3" },
-    { id: "cpmk4", label: "CPMK4" },
-    { id: "cpmk5", label: "CPMK5" },
-    { id: "cpmk6", label: "CPMK6" },
-    { id: "cpmk7", label: "CPMK7" },
+    { id: "CPMK1", label: "CPMK1" },
+    { id: "CPMK2", label: "CPMK2" },
+    { id: "CPMK3", label: "CPMK3" },
+    { id: "CPMK4", label: "CPMK4" },
+    { id: "CPMK5", label: "CPMK5" },
+    { id: "CPMK6", label: "CPMK6" },
+    { id: "CPMK7", label: "CPMK7" },
 ];
 
 interface Pertemuan {
@@ -83,20 +83,22 @@ export default function PemetaanPage() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const cpmk = Object.keys(selectedCpmk).filter(key => selectedCpmk[key]);
-    const newPertemuan: Pertemuan = {
-      id: Date.now(),
-      pertemuanKe,
-      topik,
-      deskripsi,
-      cpmk,
-    };
-    setPertemuanList(prev => [...prev, newPertemuan]);
+    if (pertemuanKe && topik && deskripsi && cpmk.length > 0) {
+      const newPertemuan: Pertemuan = {
+        id: Date.now(),
+        pertemuanKe,
+        topik,
+        deskripsi,
+        cpmk,
+      };
+      setPertemuanList(prev => [...prev, newPertemuan]);
 
-    // Reset form
-    setPertemuanKe("");
-    setTopik("");
-    setDeskripsi("");
-    setSelectedCpmk({});
+      // Reset form
+      setPertemuanKe("");
+      setTopik("");
+      setDeskripsi("");
+      setSelectedCpmk({});
+    }
   };
 
 
