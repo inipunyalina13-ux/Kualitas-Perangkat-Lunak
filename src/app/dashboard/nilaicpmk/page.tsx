@@ -59,10 +59,7 @@ type Nilai = {
 
 // This variable will hold the state outside of the component's lifecycle
 // to ensure data persists across navigations.
-let savedNilaiState: Nilai[] = [
-    { id: 1, namaMahasiswa: "Adi Putra", cpmk1: "88", cpmk2: "82", cpmk3: "80", cpmk4: "75", cpmk5: "78", cpmk6: "77", cpmk7: "83" },
-    { id: 2, namaMahasiswa: "Lina", cpmk1: "88", cpmk2: "82", cpmk3: "75", cpmk4: "78", cpmk5: "80", cpmk6: "90", cpmk7: "88" },
-];
+let savedNilaiState: Nilai[] = [];
 
 
 export default function NilaiCpmkPage() {
