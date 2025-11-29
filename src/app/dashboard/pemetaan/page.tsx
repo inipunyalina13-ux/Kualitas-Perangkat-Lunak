@@ -8,17 +8,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Users } from "lucide-react";
 
 const mataKuliahData = [
@@ -49,34 +39,6 @@ const mataKuliahData = [
   {
     kode: "INF607",
     nama: "Tesis",
-  },
-];
-
-const cplData = [
-  {
-    kode: "CPL1",
-    nama: "Etika Profesional",
-    deskripsi: "Menunjukkan sikap profesional, etis, dan tanggung jawab dalam praktik informatika.",
-  },
-  {
-    kode: "CPL2",
-    nama: "Analisis Masalah",
-    deskripsi: "Mampu mengidentifikasi, menganalisis, dan memecahkan masalah kompleks di bidang informatika.",
-  },
-  {
-    kode: "CPL3",
-    nama: "Penelitian dan Inovasi",
-    deskripsi: "Mampu melakukan penelitian ilmiah dan menghasilkan inovasi di bidang teknologi informasi.",
-  },
-  {
-    kode: "CPL4",
-    nama: "Komunikasi dan Kolaborasi",
-    deskripsi: "Mampu berkomunikasi efektif dan bekerja sama dalam tim multidisiplin.",
-  },
-  {
-    kode: "CPL5",
-    nama: "Penguasaan Keilmuan Informatika",
-    deskripsi: "Menguasai teori, metode, dan alat analisis yang mendasari ilmu informatika.",
   },
 ];
 
@@ -114,40 +76,6 @@ export default function PemetaanPage() {
         </CardContent>
       </Card>
       
-      {selectedMataKuliah && (
-        <Card className="shadow-sm">
-            <CardHeader className="font-bold border-b">
-                Daftar CPL
-            </CardHeader>
-          <CardContent className="p-0">
-            <Table>
-              <TableHeader className="bg-primary/10">
-                <TableRow>
-                  <TableHead className="w-[100px] font-bold text-primary">Kode CPL</TableHead>
-                  <TableHead className="font-bold text-primary">Nama CPL</TableHead>
-                  <TableHead className="font-bold text-primary">Deskripsi</TableHead>
-                  <TableHead className="w-[50px] font-bold text-primary">Check</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {cplData.map((cpl) => (
-                  <TableRow key={cpl.kode}>
-                    <TableCell>{cpl.kode}</TableCell>
-                    <TableCell>{cpl.nama}</TableCell>
-                    <TableCell>{cpl.deskripsi}</TableCell>
-                    <TableCell className="text-center">
-                      <Checkbox id={`check-${cpl.kode}`} />
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </CardContent>
-          <div className="p-6 border-t">
-            <Button>Simpan</Button>
-          </div>
-        </Card>
-      )}
     </div>
   );
 }
