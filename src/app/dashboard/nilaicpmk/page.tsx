@@ -48,6 +48,7 @@ const mataKuliahData = [
 type Nilai = {
   id: number;
   namaMahasiswa: string;
+  mataKuliahKode: string;
   cpmk1: string;
   cpmk2: string;
   cpmk3: string;
@@ -64,7 +65,7 @@ let savedNilaiState: Nilai[] = [];
 
 export default function NilaiCpmkPage() {
   const [selectedMataKuliah, setSelectedMataKuliah] = useState("");
-  const [inputRows, setInputRows] = useState<Omit<Nilai, 'id'>[]>([
+  const [inputRows, setInputRows] = useState<Omit<Nilai, 'id' | 'mataKuliahKode'>[]>([
     { namaMahasiswa: "", cpmk1: "", cpmk2: "", cpmk3: "", cpmk4: "", cpmk5: "", cpmk6: "", cpmk7: "" },
   ]);
   const [savedNilai, setSavedNilai] = useState<Nilai[]>(savedNilaiState);
@@ -78,7 +79,7 @@ export default function NilaiCpmkPage() {
     setInputRows([...inputRows, { namaMahasiswa: "", cpmk1: "", cpmk2: "", cpmk3: "", cpmk4: "", cpmk5: "", cpmk6: "", cpmk7: "" }]);
   };
 
-  const handleInputChange = (index: number, field: keyof Omit<Nilai, 'id'>, value: string) => {
+  const handleInputChange = (index: number, field: keyof Omit<Nilai, 'id' | 'mataKuliahKode'>, value: string) => {
     const newRows = [...inputRows];
     newRows[index][field] = value;
     setInputRows(newRows);
@@ -89,7 +90,7 @@ export default function NilaiCpmkPage() {
           ...savedNilai,
           ...inputRows
             .filter(row => row.namaMahasiswa.trim() !== "")
-            .map(row => ({...row, id: Date.now() + Math.random()}))
+            .map(row => ({...row, id: Date.now() + Math.random(), mataKuliahKode: selectedMataKuliah}))
       ];
       // Update the persistent state
       savedNilaiState = newSavedNilai;
@@ -97,6 +98,8 @@ export default function NilaiCpmkPage() {
       // Reset the input form
       setInputRows([{ namaMahasiswa: "", cpmk1: "", cpmk2: "", cpmk3: "", cpmk4: "", cpmk5: "", cpmk6: "", cpmk7: "" }]);
   }
+
+  const filteredNilai = savedNilai.filter(n => n.mataKuliahKode === selectedMataKuliah);
 
 
   return (
@@ -156,7 +159,7 @@ export default function NilaiCpmkPage() {
                                 </TableCell>
                                 {[...Array(7)].map((_, i) => (
                                     <TableCell key={i}>
-                                        <Input className="w-20" placeholder="Nilai" value={row[`cpmk${i+1}` as keyof typeof row]} onChange={e => handleInputChange(index, `cpmk${i+1}` as keyof typeof row, e.target.value)} />
+                                        <Input className="w-20" placeholder="Nilai" value={row[`cpmk${i+1}` as keyof typeof row]} onChange={e => handleInputChange(index, `cpmk${i+1}` as keyof Omit<Nilai, 'id' | 'mataKuliahKode'>, e.target.value)} />
                                     </TableCell>
                                 ))}
                                 <TableCell>
@@ -190,7 +193,7 @@ export default function NilaiCpmkPage() {
                             </TableRow>
                         </TableHeader>
                         <TableBody>
-                            {savedNilai.map(nilai => (
+                            {filteredNilai.map(nilai => (
                                 <TableRow key={nilai.id}>
                                     <TableCell>{nilai.namaMahasiswa}</TableCell>
                                     <TableCell>{nilai.cpmk1}</TableCell>
