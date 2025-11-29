@@ -118,9 +118,11 @@ export default function DashboardLayout({
                 </SidebarMenuButton>
             </SidebarMenuItem>
              <SidebarMenuItem>
-                <SidebarMenuButton href="#">
-                    <BookOpen />
-                    Kurikulum
+                <SidebarMenuButton href="/dashboard/kurikulum" asChild isActive={pathname.startsWith('/dashboard/kurikulum')}>
+                    <Link href="/dashboard/kurikulum">
+                        <BookOpen />
+                        Kurikulum
+                    </Link>
                 </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
