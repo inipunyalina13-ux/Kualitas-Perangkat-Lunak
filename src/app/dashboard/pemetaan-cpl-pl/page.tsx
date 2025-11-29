@@ -8,7 +8,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Users } from "lucide-react";
+import { ArrowRightLeft } from "lucide-react";
 
 const pemetaanData = [
   { cpl: "CPL1", pl: "PL3, PL4" },
@@ -23,7 +23,7 @@ export default function PemetaanCplPlPage() {
     <div className="p-8">
       <div className="flex items-center gap-2 mb-6">
         <div className="p-2 rounded-md bg-primary/10 text-primary">
-          <Users className="w-6 h-6" />
+          <ArrowRightLeft className="w-6 h-6" />
         </div>
         <h1 className="text-2xl font-bold">Pemetaan CPL ke PL</h1>
       </div>

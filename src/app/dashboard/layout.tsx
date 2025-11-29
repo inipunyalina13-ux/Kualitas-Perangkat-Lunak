@@ -23,7 +23,8 @@ import {
   Target,
   File,
   Settings,
-  LogOut
+  LogOut,
+  ArrowRightLeft
 } from "lucide-react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
@@ -70,6 +71,14 @@ export default function DashboardLayout({
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
+             <SidebarMenuItem>
+              <SidebarMenuButton href="/dashboard/kurikulum" asChild isActive={pathname.startsWith('/dashboard/kurikulum')}>
+                <Link href="/dashboard/kurikulum">
+                  <BookOpen />
+                  Kurikulum
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton href="/dashboard/matakuliah" asChild isActive={pathname.startsWith('/dashboard/matakuliah')}>
                 <Link href="/dashboard/matakuliah">
@@ -79,10 +88,18 @@ export default function DashboardLayout({
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton href="/dashboard/pemetaan" asChild isActive={pathname.startsWith('/dashboard/pemetaan')}>
-                <Link href="/dashboard/pemetaan">
-                  <Users />
+              <SidebarMenuButton href="/dashboard/pemetaan-cpl-pl" asChild isActive={pathname.startsWith('/dashboard/pemetaan-cpl-pl')}>
+                <Link href="/dashboard/pemetaan-cpl-pl">
+                  <ArrowRightLeft />
                   Pemetaan CPL-PL
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+             <SidebarMenuItem>
+              <SidebarMenuButton href="/dashboard/pemetaan-cpl-mk" asChild isActive={pathname.startsWith('/dashboard/pemetaan-cpl-mk')}>
+                <Link href="/dashboard/pemetaan-cpl-mk">
+                  <ArrowRightLeft />
+                  Pemetaan CPL-MK
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
