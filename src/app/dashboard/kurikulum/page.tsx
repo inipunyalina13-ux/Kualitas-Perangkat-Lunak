@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Table,
@@ -9,9 +10,19 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { BookOpen } from "lucide-react";
+import { BookOpen, PlusCircle } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
-const kurikulumData = [
+const initialKurikulumData = [
   {
     no: 1,
     nama: "Kurikulum Informatika 2025",
@@ -20,31 +31,62 @@ const kurikulumData = [
   },
   {
     no: 2,
-    nama: "Analisis Masalah",
+    nama: "Kurikulum Informatika 2024",
     semester: "Ganjil",
     tahun: "2024/2025",
   },
   {
     no: 3,
-    nama: "Penguasaan Keilmuan Informatika",
+    nama: "Kurikulum Informatika 2023",
     semester: "Ganjil",
-    tahun: "2024/2025",
+    tahun: "2023/2024",
   },
   {
     no: 4,
-    nama: "Penelitian dan Inovasi",
+    nama: "Kurikulum Informatika 2022",
     semester: "Genap",
-    tahun: "2022/2024",
-  },
-  {
-    no: 5,
-    nama: "Etika Profesional",
-    semester: "Ganjil",
-    tahun: "2022/2024",
+    tahun: "2022/2023",
   },
 ];
 
+type Kurikulum = {
+  no: number;
+  nama: string;
+  semester: string;
+  tahun: string;
+};
+
 export default function KurikulumPage() {
+  const [kurikulumData, setKurikulumData] = useState<Kurikulum[]>(initialKurikulumData);
+  const [showForm, setShowForm] = useState(false);
+  const [newKurikulum, setNewKurikulum] = useState({
+    nama: "",
+    semester: "",
+    tahun: "",
+  });
+  
+  const handleInputChange = (field: keyof typeof newKurikulum, value: string) => {
+    setNewKurikulum((prev) => ({ ...prev, [field]: value }));
+  };
+
+  const handleAddKurikulum = () => {
+    if (!newKurikulum.nama || !newKurikulum.semester || !newKurikulum.tahun) {
+      // Simple validation
+      return;
+    }
+    const newEntry: Kurikulum = {
+      no: kurikulumData.length + 1,
+      ...newKurikulum,
+    };
+    setKurikulumData((prev) => [newEntry, ...prev]);
+    setNewKurikulum({ nama: "", semester: "", tahun: "" }); // Reset form
+    setShowForm(false); // Hide form after adding
+  };
+  
+  const handleDelete = (no: number) => {
+    setKurikulumData(kurikulumData.filter(item => item.no !== no));
+  }
+
   return (
     <div className="p-8">
       <div className="flex items-center gap-2 mb-4">
@@ -57,17 +99,73 @@ export default function KurikulumPage() {
         Halaman ini menampilkan struktur kurikulum dan mata kuliah terkait.
       </p>
 
-      <Button className="mb-6">Tambah Kurikulum Baru</Button>
+      {!showForm && (
+        <Button className="mb-6" onClick={() => setShowForm(true)}>
+          <PlusCircle className="w-4 h-4 mr-2" />
+          Tambah Kurikulum Baru
+        </Button>
+      )}
+
+      {showForm && (
+        <Card className="mb-8 shadow-md">
+          <CardHeader>
+            <CardTitle>Tambah Kurikulum Baru</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+              <div className="space-y-2">
+                <Label htmlFor="nama-kurikulum">Nama Kurikulum</Label>
+                <Input
+                  id="nama-kurikulum"
+                  value={newKurikulum.nama}
+                  onChange={(e) => handleInputChange("nama", e.target.value)}
+                  placeholder="e.g. Kurikulum Informatika 2026"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="semester-aktif">Semester Aktif</Label>
+                <Select
+                  value={newKurikulum.semester}
+                  onValueChange={(value) => handleInputChange("semester", value)}
+                >
+                  <SelectTrigger id="semester-aktif">
+                    <SelectValue placeholder="Pilih Semester" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="Ganjil">Ganjil</SelectItem>
+                    <SelectItem value="Genap">Genap</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="tahun-akademik">Tahun Akademik</Label>
+                <Input
+                  id="tahun-akademik"
+                  value={newKurikulum.tahun}
+                  onChange={(e) => handleInputChange("tahun", e.target.value)}
+                  placeholder="e.g. 2026/2027"
+                />
+              </div>
+            </div>
+            <div className="flex justify-end gap-2 mt-6">
+              <Button variant="outline" onClick={() => setShowForm(false)}>
+                Batal
+              </Button>
+              <Button onClick={handleAddKurikulum}>Simpan</Button>
+            </div>
+          </CardContent>
+        </Card>
+      )}
 
       <div className="border rounded-lg shadow-sm">
         <Table>
-          <TableHeader className="bg-primary text-primary-foreground">
+          <TableHeader className="bg-primary/10">
             <TableRow>
-              <TableHead className="w-[50px] font-bold text-primary-foreground">No</TableHead>
-              <TableHead className="font-bold text-primary-foreground">Nama Kurikulum</TableHead>
-              <TableHead className="font-bold text-primary-foreground">Semester Aktif</TableHead>
-              <TableHead className="font-bold text-primary-foreground">Tahun Akademik</TableHead>
-              <TableHead className="w-[150px] font-bold text-primary-foreground">Aksi</TableHead>
+              <TableHead className="w-[50px] font-bold text-primary">No</TableHead>
+              <TableHead className="font-bold text-primary">Nama Kurikulum</TableHead>
+              <TableHead className="font-bold text-primary">Semester Aktif</TableHead>
+              <TableHead className="font-bold text-primary">Tahun Akademik</TableHead>
+              <TableHead className="w-[150px] font-bold text-primary">Aksi</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -81,7 +179,7 @@ export default function KurikulumPage() {
                   <Button variant="outline" size="sm" className="bg-yellow-400 hover:bg-yellow-500 text-black">
                     Edit
                   </Button>
-                  <Button variant="destructive" size="sm">
+                  <Button variant="destructive" size="sm" onClick={() => handleDelete(item.no)}>
                     Hapus
                   </Button>
                 </TableCell>
