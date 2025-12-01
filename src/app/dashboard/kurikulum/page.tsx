@@ -75,7 +75,7 @@ export default function KurikulumPage() {
       return;
     }
     const newEntry: Kurikulum = {
-      no: kurikulumData.length + 1,
+      no: kurikulumData.length > 0 ? Math.max(...kurikulumData.map(k => k.no)) + 1 : 1,
       ...newKurikulum,
     };
     setKurikulumData((prev) => [newEntry, ...prev]);
@@ -165,17 +165,17 @@ export default function KurikulumPage() {
               <TableHead className="font-bold text-primary">Nama Kurikulum</TableHead>
               <TableHead className="font-bold text-primary">Semester Aktif</TableHead>
               <TableHead className="font-bold text-primary">Tahun Akademik</TableHead>
-              <TableHead className="w-[150px] font-bold text-primary">Aksi</TableHead>
+              <TableHead className="w-[150px] font-bold text-primary text-center">Aksi</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
-            {kurikulumData.map((item) => (
+            {kurikulumData.map((item, index) => (
               <TableRow key={item.no}>
-                <TableCell>{item.no}</TableCell>
+                <TableCell>{index + 1}</TableCell>
                 <TableCell>{item.nama}</TableCell>
                 <TableCell>{item.semester}</TableCell>
                 <TableCell>{item.tahun}</TableCell>
-                <TableCell className="space-x-2">
+                <TableCell className="space-x-2 text-center">
                   <Button variant="outline" size="sm" className="bg-yellow-400 hover:bg-yellow-500 text-black">
                     Edit
                   </Button>
