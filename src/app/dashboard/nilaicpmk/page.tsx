@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   Select,
   SelectContent,
@@ -58,17 +58,26 @@ type Nilai = {
   cpmk7: string;
 };
 
-// This variable will hold the state outside of the component's lifecycle
-// to ensure data persists across navigations.
-let savedNilaiState: Nilai[] = [];
-
+const NILAI_STORAGE_KEY = 'nilaiCpmkData';
 
 export default function NilaiCpmkPage() {
   const [selectedMataKuliah, setSelectedMataKuliah] = useState("");
   const [inputRows, setInputRows] = useState<Omit<Nilai, 'id' | 'mataKuliahKode'>[]>([
     { namaMahasiswa: "", cpmk1: "", cpmk2: "", cpmk3: "", cpmk4: "", cpmk5: "", cpmk6: "", cpmk7: "" },
   ]);
-  const [savedNilai, setSavedNilai] = useState<Nilai[]>(savedNilaiState);
+  const [savedNilai, setSavedNilai] = useState<Nilai[]>([]);
+
+  useEffect(() => {
+    const savedData = localStorage.getItem(NILAI_STORAGE_KEY);
+    if (savedData) {
+        setSavedNilai(JSON.parse(savedData));
+    }
+  }, []);
+
+  const updateAndSaveNilai = (newNilai: Nilai[]) => {
+      setSavedNilai(newNilai);
+      localStorage.setItem(NILAI_STORAGE_KEY, JSON.stringify(newNilai));
+  }
 
   const getSelectedMataKuliahName = () => {
     const mk = mataKuliahData.find(m => m.kode === selectedMataKuliah);
@@ -92,10 +101,7 @@ export default function NilaiCpmkPage() {
             .filter(row => row.namaMahasiswa.trim() !== "")
             .map(row => ({...row, id: Date.now() + Math.random(), mataKuliahKode: selectedMataKuliah}))
       ];
-      // Update the persistent state
-      savedNilaiState = newSavedNilai;
-      setSavedNilai(newSavedNilai);
-      // Reset the input form
+      updateAndSaveNilai(newSavedNilai);
       setInputRows([{ namaMahasiswa: "", cpmk1: "", cpmk2: "", cpmk3: "", cpmk4: "", cpmk5: "", cpmk6: "", cpmk7: "" }]);
   }
 

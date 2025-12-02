@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Table,
@@ -21,6 +21,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+
+const KURIKULUM_STORAGE_KEY = 'kurikulumData';
 
 const initialKurikulumData = [
   {
@@ -57,7 +59,7 @@ type Kurikulum = {
 };
 
 export default function KurikulumPage() {
-  const [kurikulumData, setKurikulumData] = useState<Kurikulum[]>(initialKurikulumData);
+  const [kurikulumData, setKurikulumData] = useState<Kurikulum[]>([]);
   const [showForm, setShowForm] = useState(false);
   const [newKurikulum, setNewKurikulum] = useState({
     nama: "",
@@ -67,6 +69,20 @@ export default function KurikulumPage() {
 
   const [editingNo, setEditingNo] = useState<number | null>(null);
   const [editingData, setEditingData] = useState<Omit<Kurikulum, 'no'> | null>(null);
+
+  useEffect(() => {
+    const savedData = localStorage.getItem(KURIKULUM_STORAGE_KEY);
+    if (savedData) {
+      setKurikulumData(JSON.parse(savedData));
+    } else {
+      setKurikulumData(initialKurikulumData);
+    }
+  }, []);
+
+  const updateAndSaveData = (newData: Kurikulum[]) => {
+    setKurikulumData(newData);
+    localStorage.setItem(KURIKULUM_STORAGE_KEY, JSON.stringify(newData));
+  };
 
   const handleInputChange = (field: keyof typeof newKurikulum, value: string) => {
     setNewKurikulum((prev) => ({ ...prev, [field]: value }));
@@ -80,13 +96,15 @@ export default function KurikulumPage() {
       no: kurikulumData.length > 0 ? Math.max(...kurikulumData.map(k => k.no)) + 1 : 1,
       ...newKurikulum,
     };
-    setKurikulumData((prev) => [newEntry, ...prev]);
+    const newData = [newEntry, ...kurikulumData];
+    updateAndSaveData(newData);
     setNewKurikulum({ nama: "", semester: "", tahun: "" });
     setShowForm(false);
   };
   
   const handleDelete = (no: number) => {
-    setKurikulumData(kurikulumData.filter(item => item.no !== no));
+    const newData = kurikulumData.filter(item => item.no !== no);
+    updateAndSaveData(newData);
   };
 
   const handleEdit = (kurikulum: Kurikulum) => {
@@ -105,9 +123,10 @@ export default function KurikulumPage() {
 
   const handleUpdate = () => {
     if (!editingData || editingNo === null) return;
-    setKurikulumData(kurikulumData.map(item => 
+    const newData = kurikulumData.map(item => 
         item.no === editingNo ? { no: item.no, ...editingData } : item
-    ));
+    );
+    updateAndSaveData(newData);
     handleCancelEdit();
   };
   

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -13,6 +13,8 @@ import {
 } from "@/components/ui/table";
 import { Textarea } from "@/components/ui/textarea";
 import { UserCheck } from "lucide-react";
+
+const PL_STORAGE_KEY = 'plData';
 
 const initialPlData = [
   {
@@ -39,8 +41,23 @@ type PL = {
 };
 
 export default function PLPage() {
-  const [plData, setPlData] = useState<PL[]>(initialPlData);
+  const [plData, setPlData] = useState<PL[]>([]);
   const [newPl, setNewPl] = useState<PL>({ kode: "", deskripsi: "" });
+
+  useEffect(() => {
+    const savedData = localStorage.getItem(PL_STORAGE_KEY);
+    if (savedData) {
+      setPlData(JSON.parse(savedData));
+    } else {
+      setPlData(initialPlData);
+    }
+  }, []);
+
+  const updateAndSaveData = (newData: PL[]) => {
+    setPlData(newData);
+    localStorage.setItem(PL_STORAGE_KEY, JSON.stringify(newData));
+  };
+
 
   const handleInputChange = (field: keyof PL, value: string) => {
     setNewPl((prev) => ({ ...prev, [field]: value }));
@@ -48,14 +65,16 @@ export default function PLPage() {
 
   const handleAddPl = () => {
     if (!newPl.kode || !newPl.deskripsi) {
-      return; // Basic validation
+      return; 
     }
-    setPlData((prev) => [newPl, ...prev]);
-    setNewPl({ kode: "", deskripsi: "" }); // Reset form
+    const newData = [newPl, ...plData];
+    updateAndSaveData(newData);
+    setNewPl({ kode: "", deskripsi: "" });
   };
 
   const handleDeletePl = (kode: string) => {
-    setPlData(plData.filter((pl) => pl.kode !== kode));
+    const newData = plData.filter((pl) => pl.kode !== kode);
+    updateAndSaveData(newData);
   };
 
   return (

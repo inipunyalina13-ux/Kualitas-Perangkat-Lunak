@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -20,7 +20,16 @@ import {
 } from "@/components/ui/table";
 import { Target } from "lucide-react";
 
-const initialCplData = [
+type CPL = {
+  kode: string;
+  nama: string;
+  kategori: string;
+  deskripsi: string;
+};
+
+const CPL_STORAGE_KEY = 'cplData';
+
+const initialCplData: CPL[] = [
   {
     kode: "CPL1",
     nama: "Etika Profesional",
@@ -53,21 +62,28 @@ const initialCplData = [
   },
 ];
 
-type CPL = {
-  kode: string;
-  nama: string;
-  kategori: string;
-  deskripsi: string;
-};
-
 export default function CPLPage() {
-  const [cplData, setCplData] = useState<CPL[]>(initialCplData);
+  const [cplData, setCplData] = useState<CPL[]>([]);
   const [newCpl, setNewCpl] = useState<Omit<CPL, 'kategori'> & { kategori: string }>({
     kode: "",
     nama: "",
     kategori: "Sikap",
     deskripsi: "",
   });
+
+  useEffect(() => {
+    const savedData = localStorage.getItem(CPL_STORAGE_KEY);
+    if (savedData) {
+      setCplData(JSON.parse(savedData));
+    } else {
+      setCplData(initialCplData);
+    }
+  }, []);
+
+  const updateAndSaveData = (newData: CPL[]) => {
+    setCplData(newData);
+    localStorage.setItem(CPL_STORAGE_KEY, JSON.stringify(newData));
+  };
 
   const handleInputChange = (field: keyof typeof newCpl, value: string) => {
     setNewCpl((prev) => ({ ...prev, [field]: value }));
@@ -79,15 +95,16 @@ export default function CPLPage() {
 
   const handleAddCpl = () => {
     if (!newCpl.kode || !newCpl.nama || !newCpl.deskripsi) {
-      return; // Basic validation
+      return;
     }
-    setCplData((prev) => [newCpl, ...prev]);
-    // Reset form
+    const newData = [newCpl, ...cplData];
+    updateAndSaveData(newData);
     setNewCpl({ kode: "", nama: "", kategori: "Sikap", deskripsi: "" });
   };
   
   const handleDeleteCpl = (kode: string) => {
-      setCplData(cplData.filter(cpl => cpl.kode !== kode));
+      const newData = cplData.filter(cpl => cpl.kode !== kode);
+      updateAndSaveData(newData);
   }
 
   return (

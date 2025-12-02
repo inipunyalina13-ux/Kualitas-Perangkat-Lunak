@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -38,8 +38,9 @@ type CPMK = {
   deskripsi: string;
 };
 
-// Mock data store for CPMKs per course
-const cpmkDataStore: Record<string, CPMK[]> = {
+const CPMK_STORAGE_KEY = 'cpmkData';
+
+const initialCpmkDataStore: Record<string, CPMK[]> = {
   INF601: [
     { id: "1-1", kode: "CPMK01", deskripsi: "Mampu menjelaskan filsafat ilmu dan etika dalam TI." },
     { id: "1-2", kode: "CPMK02", deskripsi: "Mampu menganalisis kasus etika dalam TI." },
@@ -54,9 +55,23 @@ const cpmkDataStore: Record<string, CPMK[]> = {
 
 export default function CpmkPage() {
   const [selectedMataKuliah, setSelectedMataKuliah] = useState("");
-  const [cpmkList, setCpmkList] = useState<Record<string, CPMK[]>>(cpmkDataStore);
+  const [cpmkList, setCpmkList] = useState<Record<string, CPMK[]>>({});
   const [newCpmkKode, setNewCpmkKode] = useState("");
   const [newCpmkDeskripsi, setNewCpmkDeskripsi] = useState("");
+
+  useEffect(() => {
+    const savedData = localStorage.getItem(CPMK_STORAGE_KEY);
+    if (savedData) {
+      setCpmkList(JSON.parse(savedData));
+    } else {
+      setCpmkList(initialCpmkDataStore);
+    }
+  }, []);
+
+  const updateAndSaveData = (newData: Record<string, CPMK[]>) => {
+    setCpmkList(newData);
+    localStorage.setItem(CPMK_STORAGE_KEY, JSON.stringify(newData));
+  };
 
   const currentCpmks = useMemo(() => {
     return selectedMataKuliah ? cpmkList[selectedMataKuliah] || [] : [];
@@ -76,7 +91,7 @@ export default function CpmkPage() {
       [selectedMataKuliah]: [...(cpmkList[selectedMataKuliah] || []), newCpmk],
     };
 
-    setCpmkList(updatedCpmks);
+    updateAndSaveData(updatedCpmks);
     setNewCpmkKode("");
     setNewCpmkDeskripsi("");
   };
@@ -91,7 +106,7 @@ export default function CpmkPage() {
       [selectedMataKuliah]: updatedCpmkForCourse,
     };
     
-    setCpmkList(updatedCpmks);
+    updateAndSaveData(updatedCpmks);
   };
 
 

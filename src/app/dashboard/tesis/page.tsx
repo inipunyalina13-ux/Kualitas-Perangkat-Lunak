@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -32,9 +32,7 @@ type Tesis = {
   status: string;
 };
 
-// This variable will hold the state outside of the component's lifecycle
-// to ensure data persists across navigations.
-let tesisListState: Tesis[] = [];
+const TESIS_STORAGE_KEY = 'tesisData';
 
 export default function TesisPage() {
   const [nim, setNim] = useState("");
@@ -43,17 +41,23 @@ export default function TesisPage() {
   const [pembimbing1, setPembimbing1] = useState("");
   const [pembimbing2, setPembimbing2] = useState("");
   const [status, setStatus] = useState("");
-  const [tesisList, setTesisList] = useState<Tesis[]>(tesisListState);
+  const [tesisList, setTesisList] = useState<Tesis[]>([]);
+
+  useEffect(() => {
+    const savedData = localStorage.getItem(TESIS_STORAGE_KEY);
+    if (savedData) {
+        setTesisList(JSON.parse(savedData));
+    }
+  }, []);
 
   const updateTesisList = (newList: Tesis[]) => {
-    tesisListState = newList;
     setTesisList(newList);
+    localStorage.setItem(TESIS_STORAGE_KEY, JSON.stringify(newList));
   }
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!nim || !nama || !judul || !pembimbing1 || !pembimbing2 || !status) {
-      // Basic validation
       return;
     }
     const newTesis: Tesis = {
@@ -67,7 +71,6 @@ export default function TesisPage() {
     };
     updateTesisList([...tesisList, newTesis]);
     
-    // Reset form fields
     setNim("");
     setNama("");
     setJudul("");

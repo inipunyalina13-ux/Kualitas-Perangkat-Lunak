@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -19,6 +19,8 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Book } from "lucide-react";
+
+const MK_STORAGE_KEY = 'mataKuliahData';
 
 const initialMataKuliahData = [
   {
@@ -81,7 +83,7 @@ type MataKuliah = {
 };
 
 export default function MataKuliahPage() {
-  const [mataKuliahList, setMataKuliahList] = useState<MataKuliah[]>(initialMataKuliahData);
+  const [mataKuliahList, setMataKuliahList] = useState<MataKuliah[]>([]);
   const [newMataKuliah, setNewMataKuliah] = useState({
     kode: "",
     nama: "",
@@ -89,6 +91,20 @@ export default function MataKuliahPage() {
     semester: "",
     track: "",
   });
+
+  useEffect(() => {
+    const savedData = localStorage.getItem(MK_STORAGE_KEY);
+    if (savedData) {
+      setMataKuliahList(JSON.parse(savedData));
+    } else {
+      setMataKuliahList(initialMataKuliahData);
+    }
+  }, []);
+
+  const updateAndSaveData = (newData: MataKuliah[]) => {
+    setMataKuliahList(newData);
+    localStorage.setItem(MK_STORAGE_KEY, JSON.stringify(newData));
+  };
 
   const handleInputChange = (field: keyof typeof newMataKuliah, value: string) => {
     setNewMataKuliah((prev) => ({ ...prev, [field]: value }));
@@ -110,12 +126,14 @@ export default function MataKuliahPage() {
       semester: parseInt(newMataKuliah.semester, 10),
       track: newMataKuliah.track,
     };
-    setMataKuliahList((prev) => [newEntry, ...prev]);
+    const newData = [newEntry, ...mataKuliahList];
+    updateAndSaveData(newData);
     setNewMataKuliah({ kode: "", nama: "", sks: "", semester: "", track: "" });
   };
 
   const handleDelete = (kode: string) => {
-    setMataKuliahList(mataKuliahList.filter((mk) => mk.kode !== kode));
+    const newData = mataKuliahList.filter((mk) => mk.kode !== kode);
+    updateAndSaveData(newData);
   };
 
 
