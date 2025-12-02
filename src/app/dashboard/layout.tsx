@@ -119,6 +119,14 @@ export default function DashboardLayout({
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
+              <SidebarMenuButton href="/dashboard/pemetaan-cpmk-cpl" asChild isActive={pathname.startsWith('/dashboard/pemetaan-cpmk-cpl')}>
+                <Link href="/dashboard/pemetaan-cpmk-cpl" onClick={handleLinkClick}>
+                  <ArrowRightLeft />
+                  Pemetaan CPMK-CPL
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
               <SidebarMenuButton href="/dashboard/nilaicpmk" asChild isActive={pathname.startsWith('/dashboard/nilaicpmk')}>
                 <Link href="/dashboard/nilaicpmk" onClick={handleLinkClick}>
                   <ClipboardList />
