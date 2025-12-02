@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -19,7 +20,7 @@ import {
 } from "@/components/ui/table";
 import { Book } from "lucide-react";
 
-const mataKuliahData = [
+const initialMataKuliahData = [
   {
     kode: "INF601",
     nama: "Filsafat Ilmu dan Etika TI",
@@ -71,7 +72,53 @@ const mataKuliahData = [
   },
 ];
 
+type MataKuliah = {
+  kode: string;
+  nama: string;
+  sks: number;
+  semester: number;
+  track: string;
+};
+
 export default function MataKuliahPage() {
+  const [mataKuliahList, setMataKuliahList] = useState<MataKuliah[]>(initialMataKuliahData);
+  const [newMataKuliah, setNewMataKuliah] = useState({
+    kode: "",
+    nama: "",
+    sks: "",
+    semester: "",
+    track: "",
+  });
+
+  const handleInputChange = (field: keyof typeof newMataKuliah, value: string) => {
+    setNewMataKuliah((prev) => ({ ...prev, [field]: value }));
+  };
+
+  const handleSelectChange = (value: string) => {
+    setNewMataKuliah((prev) => ({ ...prev, track: value }));
+  };
+
+  const handleAddMataKuliah = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
+    if (!newMataKuliah.kode || !newMataKuliah.nama || !newMataKuliah.sks || !newMataKuliah.semester || !newMataKuliah.track) {
+      return;
+    }
+    const newEntry: MataKuliah = {
+      kode: newMataKuliah.kode,
+      nama: newMataKuliah.nama,
+      sks: parseInt(newMataKuliah.sks, 10),
+      semester: parseInt(newMataKuliah.semester, 10),
+      track: newMataKuliah.track,
+    };
+    setMataKuliahList((prev) => [newEntry, ...prev]);
+    setNewMataKuliah({ kode: "", nama: "", sks: "", semester: "", track: "" });
+  };
+
+  const handleDelete = (kode: string) => {
+    setMataKuliahList(mataKuliahList.filter((mk) => mk.kode !== kode));
+  };
+
+
   return (
     <div className="p-8">
       <div className="flex items-center gap-2 mb-6">
@@ -83,21 +130,40 @@ export default function MataKuliahPage() {
 
       <div className="p-6 mb-6 border rounded-lg shadow-sm bg-card">
         <form className="grid grid-cols-1 gap-4 md:grid-cols-6">
-          <Input placeholder="Kode MK" />
-          <Input placeholder="Nama Mata Kuliah" className="md:col-span-2" />
-          <Input placeholder="SKS" type="number" />
-          <Input placeholder="Semester" type="number" />
-          <Select>
+          <Input 
+            placeholder="Kode MK" 
+            value={newMataKuliah.kode}
+            onChange={(e) => handleInputChange("kode", e.target.value)}
+          />
+          <Input 
+            placeholder="Nama Mata Kuliah" 
+            className="md:col-span-2"
+            value={newMataKuliah.nama}
+            onChange={(e) => handleInputChange("nama", e.target.value)}
+          />
+          <Input 
+            placeholder="SKS" 
+            type="number" 
+            value={newMataKuliah.sks}
+            onChange={(e) => handleInputChange("sks", e.target.value)}
+          />
+          <Input 
+            placeholder="Semester" 
+            type="number" 
+            value={newMataKuliah.semester}
+            onChange={(e) => handleInputChange("semester", e.target.value)}
+          />
+          <Select value={newMataKuliah.track} onValueChange={handleSelectChange}>
             <SelectTrigger>
               <SelectValue placeholder="Track" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="core">CORE</SelectItem>
-              <SelectItem value="ti">TI</SelectItem>
-              <SelectItem value="sc">SC</SelectItem>
+              <SelectItem value="CORE">CORE</SelectItem>
+              <SelectItem value="TI">TI</SelectItem>
+              <SelectItem value="SC">SC</SelectItem>
             </SelectContent>
           </Select>
-          <Button className="w-full md:w-auto md:col-start-6">Tambah MK</Button>
+          <Button className="w-full md:w-auto md:col-start-6" onClick={handleAddMataKuliah}>Tambah MK</Button>
         </form>
       </div>
 
@@ -114,7 +180,7 @@ export default function MataKuliahPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {mataKuliahData.map((mk) => (
+            {mataKuliahList.map((mk) => (
               <TableRow key={mk.kode}>
                 <TableCell>{mk.kode}</TableCell>
                 <TableCell>{mk.nama}</TableCell>
@@ -122,7 +188,7 @@ export default function MataKuliahPage() {
                 <TableCell>{mk.semester}</TableCell>
                 <TableCell>{mk.track}</TableCell>
                 <TableCell>
-                  <Button variant="link" className="p-0 h-auto text-destructive">
+                  <Button variant="link" className="p-0 h-auto text-destructive" onClick={() => handleDelete(mk.kode)}>
                     Hapus
                   </Button>
                 </TableCell>
