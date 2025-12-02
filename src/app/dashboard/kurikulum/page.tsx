@@ -64,14 +64,16 @@ export default function KurikulumPage() {
     semester: "",
     tahun: "",
   });
-  
+
+  const [editingNo, setEditingNo] = useState<number | null>(null);
+  const [editingData, setEditingData] = useState<Omit<Kurikulum, 'no'> | null>(null);
+
   const handleInputChange = (field: keyof typeof newKurikulum, value: string) => {
     setNewKurikulum((prev) => ({ ...prev, [field]: value }));
   };
 
   const handleAddKurikulum = () => {
     if (!newKurikulum.nama || !newKurikulum.semester || !newKurikulum.tahun) {
-      // Simple validation
       return;
     }
     const newEntry: Kurikulum = {
@@ -79,13 +81,42 @@ export default function KurikulumPage() {
       ...newKurikulum,
     };
     setKurikulumData((prev) => [newEntry, ...prev]);
-    setNewKurikulum({ nama: "", semester: "", tahun: "" }); // Reset form
-    setShowForm(false); // Hide form after adding
+    setNewKurikulum({ nama: "", semester: "", tahun: "" });
+    setShowForm(false);
   };
   
   const handleDelete = (no: number) => {
     setKurikulumData(kurikulumData.filter(item => item.no !== no));
+  };
+
+  const handleEdit = (kurikulum: Kurikulum) => {
+    setEditingNo(kurikulum.no);
+    setEditingData({
+      nama: kurikulum.nama,
+      semester: kurikulum.semester,
+      tahun: kurikulum.tahun,
+    });
+  };
+
+  const handleCancelEdit = () => {
+    setEditingNo(null);
+    setEditingData(null);
+  };
+
+  const handleUpdate = () => {
+    if (!editingData || editingNo === null) return;
+    setKurikulumData(kurikulumData.map(item => 
+        item.no === editingNo ? { no: item.no, ...editingData } : item
+    ));
+    handleCancelEdit();
+  };
+  
+  const handleEditingInputChange = (field: keyof Omit<Kurikulum, 'no'>, value: string) => {
+    if (editingData) {
+        setEditingData(prev => ({...prev!, [field]: value}));
+    }
   }
+
 
   return (
     <div className="p-8">
@@ -171,18 +202,47 @@ export default function KurikulumPage() {
           <TableBody>
             {kurikulumData.map((item, index) => (
               <TableRow key={item.no}>
-                <TableCell>{index + 1}</TableCell>
-                <TableCell>{item.nama}</TableCell>
-                <TableCell>{item.semester}</TableCell>
-                <TableCell>{item.tahun}</TableCell>
-                <TableCell className="space-x-2 text-center">
-                  <Button variant="outline" size="sm" className="bg-yellow-400 hover:bg-yellow-500 text-black">
-                    Edit
-                  </Button>
-                  <Button variant="destructive" size="sm" onClick={() => handleDelete(item.no)}>
-                    Hapus
-                  </Button>
-                </TableCell>
+                {editingNo === item.no && editingData ? (
+                  <>
+                    <TableCell>{index + 1}</TableCell>
+                    <TableCell>
+                      <Input value={editingData.nama} onChange={e => handleEditingInputChange('nama', e.target.value)} />
+                    </TableCell>
+                    <TableCell>
+                      <Select value={editingData.semester} onValueChange={value => handleEditingInputChange('semester', value)}>
+                        <SelectTrigger>
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="Ganjil">Ganjil</SelectItem>
+                          <SelectItem value="Genap">Genap</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </TableCell>
+                    <TableCell>
+                        <Input value={editingData.tahun} onChange={e => handleEditingInputChange('tahun', e.target.value)} />
+                    </TableCell>
+                    <TableCell className="space-x-2 text-center">
+                      <Button variant="outline" size="sm" onClick={handleUpdate}>Simpan</Button>
+                      <Button variant="ghost" size="sm" onClick={handleCancelEdit}>Batal</Button>
+                    </TableCell>
+                  </>
+                ) : (
+                  <>
+                    <TableCell>{index + 1}</TableCell>
+                    <TableCell>{item.nama}</TableCell>
+                    <TableCell>{item.semester}</TableCell>
+                    <TableCell>{item.tahun}</TableCell>
+                    <TableCell className="space-x-2 text-center">
+                      <Button variant="outline" size="sm" className="bg-yellow-400 hover:bg-yellow-500 text-black" onClick={() => handleEdit(item)}>
+                        Edit
+                      </Button>
+                      <Button variant="destructive" size="sm" onClick={() => handleDelete(item.no)}>
+                        Hapus
+                      </Button>
+                    </TableCell>
+                  </>
+                )}
               </TableRow>
             ))}
           </TableBody>
