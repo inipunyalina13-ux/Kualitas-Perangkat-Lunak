@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -13,7 +14,7 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { UserCheck } from "lucide-react";
 
-const plData = [
+const initialPlData = [
   {
     kode: "PL1",
     deskripsi: "Mampu merancang dan mengembangkan solusi perangkat lunak yang inovatif dan efisien untuk berbagai platform.",
@@ -32,31 +33,70 @@ const plData = [
   },
 ];
 
+type PL = {
+  kode: string;
+  deskripsi: string;
+};
+
 export default function PLPage() {
+  const [plData, setPlData] = useState<PL[]>(initialPlData);
+  const [newPl, setNewPl] = useState<PL>({ kode: "", deskripsi: "" });
+
+  const handleInputChange = (field: keyof PL, value: string) => {
+    setNewPl((prev) => ({ ...prev, [field]: value }));
+  };
+
+  const handleAddPl = () => {
+    if (!newPl.kode || !newPl.deskripsi) {
+      return; // Basic validation
+    }
+    setPlData((prev) => [newPl, ...prev]);
+    setNewPl({ kode: "", deskripsi: "" }); // Reset form
+  };
+
+  const handleDeletePl = (kode: string) => {
+    setPlData(plData.filter((pl) => pl.kode !== kode));
+  };
+
   return (
     <div className="p-8">
       <div className="flex items-center gap-2 mb-6">
         <div className="p-2 rounded-md bg-primary/10 text-primary">
-            <UserCheck className="w-6 h-6" />
+          <UserCheck className="w-6 h-6" />
         </div>
         <h1 className="text-2xl font-bold">Data Profil Lulusan (PL)</h1>
       </div>
 
       <div className="p-6 mb-6 border rounded-lg shadow-sm bg-card">
-        <form className="grid grid-cols-1 gap-4 md:grid-cols-4">
-          <Input placeholder="Kode PL" />
-          <Textarea placeholder="Deskripsi Profil Lulusan" className="md:col-span-2" />
-          <Button className="w-full md:w-auto self-start">Tambah PL</Button>
-        </form>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
+          <Input
+            placeholder="Kode PL"
+            value={newPl.kode}
+            onChange={(e) => handleInputChange("kode", e.target.value)}
+          />
+          <Textarea
+            placeholder="Deskripsi Profil Lulusan"
+            className="md:col-span-2"
+            value={newPl.deskripsi}
+            onChange={(e) => handleInputChange("deskripsi", e.target.value)}
+          />
+          <Button className="w-full md:w-auto self-start" onClick={handleAddPl}>
+            Tambah PL
+          </Button>
+        </div>
       </div>
 
       <div className="border rounded-lg shadow-sm">
         <Table>
           <TableHeader className="bg-primary/10">
             <TableRow>
-              <TableHead className="w-[100px] font-bold text-primary">Kode</TableHead>
+              <TableHead className="w-[100px] font-bold text-primary">
+                Kode
+              </TableHead>
               <TableHead className="font-bold text-primary">Deskripsi</TableHead>
-              <TableHead className="w-[100px] font-bold text-primary">Aksi</TableHead>
+              <TableHead className="w-[100px] font-bold text-primary">
+                Aksi
+              </TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -65,7 +105,11 @@ export default function PLPage() {
                 <TableCell>{pl.kode}</TableCell>
                 <TableCell>{pl.deskripsi}</TableCell>
                 <TableCell>
-                  <Button variant="link" className="p-0 h-auto text-destructive">
+                  <Button
+                    variant="link"
+                    className="p-0 h-auto text-destructive"
+                    onClick={() => handleDeletePl(pl.kode)}
+                  >
                     Hapus
                   </Button>
                 </TableCell>
