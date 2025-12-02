@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import {
   Select,
   SelectContent,
@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { FileText, Book, PlusCircle } from "lucide-react";
+import { FileText, Book, PlusCircle, Trash2 } from "lucide-react";
 import {
   Table,
   TableBody,
@@ -85,6 +85,14 @@ type GeneratedRpsData = RpsInputData & {
     detailPertemuan: RpsDetailPertemuan[];
 }
 
+type RpsStorageData = {
+    rpsInput: RpsInputData;
+    detailPertemuan: RpsDetailPertemuan[];
+    generatedRps: GeneratedRpsData | null;
+}
+
+const RPS_STORAGE_KEY_PREFIX = 'rpsData_';
+
 export default function RPSPage() {
   const [selectedMataKuliah, setSelectedMataKuliah] = useState("");
   const [rpsInput, setRpsInput] = useState<RpsInputData>({
@@ -107,6 +115,44 @@ export default function RPSPage() {
   const selectedCourseDetails = useMemo(() => {
     return mataKuliahData.find((mk) => mk.kode === selectedMataKuliah);
   }, [selectedMataKuliah]);
+
+  const storageKey = useMemo(() => selectedMataKuliah ? `${RPS_STORAGE_KEY_PREFIX}${selectedMataKuliah}` : null, [selectedMataKuliah]);
+  
+  // Load data from localStorage when selectedMataKuliah changes
+  useEffect(() => {
+    if (storageKey) {
+        const savedDataRaw = localStorage.getItem(storageKey);
+        if (savedDataRaw) {
+            const savedData: RpsStorageData = JSON.parse(savedDataRaw);
+            setRpsInput(savedData.rpsInput);
+            setDetailPertemuan(savedData.detailPertemuan);
+            setGeneratedRps(savedData.generatedRps);
+        } else {
+            // Reset state if no data is found for the selected course
+            setRpsInput({ dosen: "", cpl: "", cpmk: "" });
+            setDetailPertemuan([]);
+            setGeneratedRps(null);
+        }
+    } else {
+        // Reset state if no course is selected
+        setRpsInput({ dosen: "", cpl: "", cpmk: "" });
+        setDetailPertemuan([]);
+        setGeneratedRps(null);
+    }
+  }, [selectedMataKuliah, storageKey]);
+
+  // Save data to localStorage whenever it changes
+  useEffect(() => {
+    if (storageKey) {
+        const dataToSave: RpsStorageData = {
+            rpsInput,
+            detailPertemuan,
+            generatedRps,
+        };
+        localStorage.setItem(storageKey, JSON.stringify(dataToSave));
+    }
+  }, [rpsInput, detailPertemuan, generatedRps, storageKey]);
+
 
   const handleInputChange = (field: keyof RpsInputData, value: string) => {
     setRpsInput(prev => ({ ...prev, [field]: value }));
@@ -135,6 +181,10 @@ export default function RPSPage() {
     });
   }
 
+  const handleDeletePertemuan = (id: string) => {
+    setDetailPertemuan(prev => prev.filter(item => item.id !== id));
+  }
+
   const handleGenerateRps = () => {
     if (selectedCourseDetails) {
         setGeneratedRps({
@@ -146,13 +196,6 @@ export default function RPSPage() {
         })
     }
   }
-
-  // Reset fields when course selection changes
-  React.useEffect(() => {
-    setRpsInput({dosen: "", cpl: "", cpmk: ""});
-    setGeneratedRps(null);
-    setDetailPertemuan([]);
-  }, [selectedMataKuliah]);
 
 
   return (
@@ -256,6 +299,7 @@ export default function RPSPage() {
                                     <TableHead className="font-bold text-primary">Metode</TableHead>
                                     <TableHead className="font-bold text-primary">Waktu</TableHead>
                                     <TableHead className="font-bold text-primary">CPMK</TableHead>
+                                    <TableHead className="w-[100px] font-bold text-primary text-center">Aksi</TableHead>
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
@@ -266,10 +310,15 @@ export default function RPSPage() {
                                         <TableCell>{item.metode}</TableCell>
                                         <TableCell>{item.waktu}</TableCell>
                                         <TableCell>{item.cpmk}</TableCell>
+                                        <TableCell className="text-center">
+                                            <Button variant="ghost" size="icon" className="text-destructive" onClick={() => handleDeletePertemuan(item.id)}>
+                                                <Trash2 className="h-4 w-4" />
+                                            </Button>
+                                        </TableCell>
                                     </TableRow>
                                 )) : (
                                     <TableRow>
-                                        <TableCell colSpan={5} className="text-center text-muted-foreground">Belum ada detail pertemuan yang ditambahkan.</TableCell>
+                                        <TableCell colSpan={6} className="text-center text-muted-foreground">Belum ada detail pertemuan yang ditambahkan.</TableCell>
                                     </TableRow>
                                 )}
                             </TableBody>
@@ -338,5 +387,3 @@ export default function RPSPage() {
     </div>
   );
 }
-
-    
